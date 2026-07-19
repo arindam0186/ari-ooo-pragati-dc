@@ -71,6 +71,10 @@
   max-width: 340px;
 }
 
+.theme-hero .monogram{ margin-top: .4rem; }
+
+.theme-closing .monogram{ margin-top: .6rem; }
+
 /* ============================================================
    Chapter sections — each carries its own mood
    ============================================================ */
@@ -253,7 +257,7 @@
   display: flex;
   gap: 1.6rem;
   margin-top: 1.8rem;
-  text-align: left;
+  text-align: center;
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -268,7 +272,7 @@
 .attire-text{ font-size: .9rem; line-height: 1.5; opacity: .88; }
 
 .decor-line, .venue-line{
-  margin-top: 1.2rem;
+  margin: 1.2rem auto 0;
   font-size: .9rem;
   line-height: 1.55;
   max-width: 360px;

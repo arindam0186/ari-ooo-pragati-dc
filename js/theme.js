@@ -41,6 +41,49 @@
   spawnAmbientPetals(14);
 
   /* ============================================================
+     Tap-for-hearts — same effect as the monograms on the
+     Save the Date page, for visual continuity.
+     ============================================================ */
+  var HEART_SVG = '<svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<path d="M16 28.3C9.3 23 1 16.7 1 9.5 1 4.8 4.7 1.1 9.3 1.1c2.7 0 5.2 1.3 6.7 3.5 1.5-2.2 4-3.5 6.7-3.5 4.6 0 8.3 3.7 8.3 8.4 0 7.2-8.3 13.5-15 18.8z" fill="currentColor"/>' +
+    '</svg>';
+
+  function spawnHearts(x, y, count) {
+    if (!ambientField) return;
+    for (var i = 0; i < count; i++) {
+      var h = document.createElement('span');
+      h.className = 'heart';
+      h.innerHTML = HEART_SVG;
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      h.style.color = Math.random() > 0.5 ? '#7A2E2E' : '#E08A2C';
+      h.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      h.style.animationDuration = (1 + Math.random() * .6) + 's';
+      ambientField.appendChild(h);
+      (function (el) {
+        setTimeout(function () { el.remove(); }, 1800);
+      })(h);
+    }
+  }
+
+  function bindTapHearts(el) {
+    if (!el) return;
+    function trigger() {
+      el.classList.add('zapped');
+      setTimeout(function () { el.classList.remove('zapped'); }, 500);
+      var rect = el.getBoundingClientRect();
+      spawnHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+    }
+    el.addEventListener('click', trigger);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); }
+    });
+  }
+
+  bindTapHearts(document.getElementById('hero-monogram'));
+  bindTapHearts(document.getElementById('closing-monogram'));
+
+  /* ============================================================
      Wax seal — tap to break the seal and reveal the chapter's
      palette, attire and décor notes.
      ============================================================ */
