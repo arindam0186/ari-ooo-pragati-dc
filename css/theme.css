@@ -73,6 +73,11 @@
 
 .theme-hero .monogram{ margin-top: .4rem; }
 
+.theme-hero .scroll-cue{
+  display: inline-block;
+  text-decoration: none;
+}
+
 .theme-closing .monogram{ margin-top: .6rem; }
 
 /* ============================================================
@@ -260,10 +265,9 @@
   fill: var(--section-accent);
   opacity: .95;
 }
-.seal-icon--whole text{
-  font-family: var(--font-script);
-  font-size: 15px;
-  fill: var(--ivory);
+.seal-logo{
+  filter: brightness(0) invert(1);
+  opacity: .92;
 }
 .seal-icon--crack{ opacity: 0; }
 .seal-icon--crack path{
@@ -326,39 +330,34 @@
 }
 .swatch-name{ font-size: .68rem; letter-spacing: .04em; opacity: .7; }
 
-.attire-grid{
+/* ---- Mood / venue — set as a small hand-lettered note, not a UI card ---- */
+.detail-spread{
   display: flex;
-  gap: 1.6rem;
-  margin-top: 1.8rem;
-  text-align: center;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 2rem auto 0;
+  width: 100%;
+  max-width: 340px;
 }
-.attire-col{ max-width: 200px; flex: 1 1 180px; }
-.attire-label{
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.05rem;
+.detail-entry{ text-align: center; }
+.detail-tag{
+  font-family: var(--font-script);
+  font-size: 1.3rem;
+  line-height: 1;
   color: var(--section-accent);
-  margin-bottom: .35rem;
+  margin-bottom: .5rem;
 }
-.attire-text{ font-size: .9rem; line-height: 1.5; opacity: .88; }
-
-.decor-line, .venue-line{
-  margin: 1.2rem auto 0;
-  font-size: .9rem;
-  line-height: 1.55;
-  max-width: 360px;
-  opacity: .85;
+.detail-text{
+  font-size: .92rem;
+  line-height: 1.6;
+  opacity: .88;
 }
-.detail-label{
-  display: block;
-  font-size: .68rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+.detail-flourish{
+  width: 84px;
+  height: 13px;
   color: var(--section-accent);
-  margin-bottom: .25rem;
-  opacity: 1;
+  opacity: .5;
 }
 
 /* ---- Chapter III — faint tree line, national-park nod ---- */
@@ -377,10 +376,23 @@
    ============================================================ */
 .theme-closing{ padding-top: 3rem; }
 
+.theme-closing-link{
+  margin-top: .3rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold);
+  text-decoration: none;
+  padding-bottom: .2rem;
+  border-bottom: 1px solid rgba(176,141,43,.35);
+  transition: border-color .3s var(--ease), opacity .3s var(--ease);
+}
+.theme-closing-link:hover, .theme-closing-link:focus-visible{ border-color: var(--gold); opacity: .8; }
+
 /* ============================================================
    Responsive
    ============================================================ */
 @media (max-width: 380px){
-  .attire-grid{ gap: 1.1rem; }
+  .detail-spread{ gap: .9rem; }
   .seal-disc{ width: 56px; height: 56px; }
 }

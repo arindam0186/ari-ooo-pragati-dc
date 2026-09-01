@@ -2,6 +2,35 @@
   'use strict';
 
   /* ============================================================
+     Name order — mirrors the Save the Date site's ?order=arindam
+     flip, so the "back" links return you to whichever variant of
+     that page sent you here (default, or ?order=arindam/arindam.html).
+     ============================================================ */
+  var flipOrder = false;
+  try {
+    var orderParam = new URLSearchParams(window.location.search).get('order');
+    flipOrder = !!orderParam && orderParam.toLowerCase() === 'arindam';
+  } catch (e) {}
+
+  var SAVE_THE_DATE_URL = 'https://arindam0186.github.io/ari-ooo-pragati/index.html';
+  var backHref = flipOrder ? (SAVE_THE_DATE_URL + '?order=arindam') : SAVE_THE_DATE_URL;
+
+  var backNavLink = document.getElementById('back-nav-link');
+  var backClosingLink = document.getElementById('back-closing-link');
+  if (backNavLink) backNavLink.setAttribute('href', backHref);
+  if (backClosingLink) backClosingLink.setAttribute('href', backHref);
+
+  if (flipOrder) {
+    document.title = 'Arindam & Pragati — Style Guide';
+
+    var ogTitleTag = document.querySelector('meta[property="og:title"]');
+    if (ogTitleTag) ogTitleTag.setAttribute('content', 'Arindam & Pragati — Style Guide');
+
+    var metaDescTag = document.querySelector('meta[name="description"]');
+    if (metaDescTag) metaDescTag.setAttribute('content', 'Colour, attire and décor for Arindam & Pragati\'s wedding celebrations, 11–12 December 2026.');
+  }
+
+  /* ============================================================
      Scroll reveal (same pattern as the main page)
      ============================================================ */
   var revealTargets = document.querySelectorAll('.will-reveal');
